@@ -25,7 +25,11 @@ h1,h2,h3,p,ol{margin:0}
 /* 頂部列 */
 .top{background:var(--card);border-bottom:var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
-.brand{font-weight:700;margin-right:auto}
+.lead-in{display:flex;align-items:center;gap:14px;margin-right:auto}
+.brand{font-weight:700;white-space:nowrap}
+.home{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 11px;border:1px solid var(--field);border-radius:999px;background:var(--card);color:var(--main);font-weight:700;font-size:15px;white-space:nowrap}
+.home:hover{background:var(--soft)}.home svg{width:20px;height:20px}
+.links{display:flex;gap:10px}.links .plain{white-space:nowrap}
 .seg{display:flex;padding:3px;border-radius:999px;background:var(--canvas);border:var(--line)}
 .seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:999px;color:var(--ink2);font-size:14px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--main);color:#fff;font-weight:700}
@@ -128,6 +132,13 @@ textarea{resize:vertical;display:block;line-height:1.5}
 .toast button{border:0;background:none;color:#FFE08A;font-weight:700;min-height:40px;white-space:nowrap}
 dialog{border:0;border-radius:calc(var(--r) + 4px);padding:24px;width:min(680px,calc(100vw - 32px));max-height:84vh;color:var(--ink);background:var(--card);overflow:auto}
 dialog::backdrop{background:rgb(20 20 20/.45)}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 20px}
+.files a{display:block;padding:12px;border:1px solid var(--field);border-radius:var(--r);color:var(--ink);text-decoration:none}
+.files a:hover{background:var(--soft);border-color:var(--main)}
+.files img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--border);border-radius:8px;margin-bottom:10px}
+.files b{display:block;color:var(--main);text-decoration:underline;text-underline-offset:4px}.files small{font-size:14px;color:var(--ink2)}
+#about>p{margin-top:10px}
+@media(max-width:480px){.files{grid-template-columns:minmax(0,1fr)}.files a{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:12px;align-items:center}.files img{grid-row:1/3;margin:0}.files b{align-self:end}.files small{align-self:start}}
 dialog ol{padding-left:1.6em;margin-block:14px 20px}dialog li{padding:6px 0}
 @media(max-width:900px){.pick{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){
@@ -135,7 +146,7 @@ dialog ol{padding-left:1.6em;margin-block:14px 20px}dialog li{padding:6px 0}
  .go .btn{width:100%}.bank{grid-template-columns:minmax(0,1fr)}
  .steps button{font-size:0}.steps [aria-current]{font-size:14px;white-space:nowrap}
  .starter .stamp{display:none} .foot .tot{display:none}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.foot .btn{flex:1;padding-inline:10px}
- .brand{width:100%}.seg button{padding:0 11px}
+ .lead-in{width:100%}.seg button{padding:0 11px}
 }
 [hidden]{display:none!important}
 .sub{margin:22px 0 10px}
@@ -234,10 +245,16 @@ dialog ol{padding-left:1.6em;margin-block:14px 20px}dialog li{padding:6px 0}
 <body>
 <div class="stage"></div>
 <header class="top"><div class="wrap">
-  <div class="brand">特教正向行為契約</div>
+  <div class="lead-in">
+    <button type="button" class="home" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>回首頁</button>
+    <div class="brand">特教正向行為契約</div>
+  </div>
   <div class="seg" id="skins" role="group" aria-label="配色"></div>
   <div class="seg" id="modes" role="group" aria-label="操作模式"></div>
-  <button type="button" class="plain" id="openRules">12 條原則</button>
+  <div class="links">
+    <button type="button" class="plain" id="openRules">12 條原則</button>
+    <button type="button" class="plain" id="openAbout">介紹網頁的設計</button>
+  </div>
 </div></header>
 
 <div class="room"><main class="wrap"><div class="sheet"><img class="clip" src="assets/accessories/acc_clip_wood.webp" alt="">
@@ -381,6 +398,13 @@ dialog ol{padding-left:1.6em;margin-block:14px 20px}dialog li{padding:6px 0}
 </div></footer>
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden>復原</button></div>
 <dialog id="rules" aria-labelledby="rt"><h2 id="rt">訂定契約的 12 條原則</h2><ol></ol><button type="button" class="btn" id="closeRules">關閉</button></dialog>
+<dialog id="about" aria-labelledby="at"><h2 id="at">介紹網頁的設計</h2>
+  <p>這個工具為什麼這樣設計、參考了哪些資料、V2.0 改了什麼，都整理在下面兩份檔案，歡迎下載。</p>
+  <div class="files">
+    <a href="downloads/behavior_contract_v2_slides.pptx" download="特教正向行為契約生成工具_V2.0.pptx"><img src="downloads/slides_cover.webp" alt="" width="640" height="360"><b>下載簡報</b><small>PowerPoint，12 頁，約 17 MB</small></a>
+    <a href="downloads/behavior_contract_v2_outline.pdf" download="特教正向行為契約V2簡報大綱.pdf"><img src="downloads/outline_cover.webp" alt="" width="640" height="360"><b>下載簡報大綱</b><small>PDF，3 頁，約 160 KB</small></a>
+  </div>
+  <button type="button" class="btn" id="closeAbout">關閉</button></dialog>
 <div id="measure" aria-hidden="true"></div>
 <div id="printRoot" aria-hidden="true"></div>
 
@@ -1235,6 +1259,13 @@ $('#copyPrompt').addEventListener('click',()=>copyText($('#prompt').value,'已�
 $('#apply').addEventListener('click',applyAI);
 $('#openRules').addEventListener('click',()=>$('#rules').showModal());
 $('#closeRules').addEventListener('click',()=>$('#rules').close());
+$('#openAbout').addEventListener('click',()=>$('#about').showModal());
+$('#closeAbout').addEventListener('click',()=>$('#about').close());
+// 回首頁只換畫面，填寫的內容都保留
+$('#home').addEventListener('click',()=>{
+  if(st.wizardStep!==0||st.layoutMode==='pro'){st.layoutMode='wizard';st.wizardStep=0;view('prev');save();toast('已回到首頁，填寫的內容都還在')}
+  scrollTo(0,0);$('#p0 h1').focus({preventScroll:true});
+});
 // 存成 PDF 時用契約標題當預設檔名
 const name=document.title;
 addEventListener('beforeprint',()=>{contract();document.title=title().replace(/＿+/g,'空白')});
